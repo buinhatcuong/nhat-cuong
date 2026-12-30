@@ -54,17 +54,48 @@
         margin-bottom: 16px;
       }
       .member {
+        display: flex;
+        align-items: center;
+        gap: 18px;
         background: #f8fafc;
         border: 1px solid #cbd5e1;
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 16px 20px;
         margin-bottom: 14px;
       }
-      .member h3 {
+      .member.highlight {
+        background: #f0f9ff;
+        border-color: #38bdf8;
+      }
+      .avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center 25%;
+        border: 3px solid #0284c7;
+        flex-shrink: 0;
+        background: #e0f2fe;
+      }
+      .avatar-placeholder {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: bold;
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+      .av-nc { background: #0284c7; }
+      .av-tn { background: #ec4899; }
+      .member-info h3 {
         margin: 0 0 6px 0;
         color: #0369a1;
       }
-      .member p {
+      .member-info p {
         margin: 4px 0;
       }
       footer {
@@ -72,6 +103,10 @@
         color: #64748b;
         font-size: 14px;
         margin-top: 24px;
+      }
+      @media (max-width: 600px) {
+        .container { padding: 20px 16px; }
+        .member { flex-direction: column; text-align: center; }
       }
     </style>
   </head>
@@ -92,24 +127,34 @@
       <h2 class="section-title">Giới thiệu các thành viên</h2>
 
       <div class="member">
-        <h3>1. Bùi Nhật Cường (Nhóm trưởng)</h3>
-        <p><strong>Vai trò:</strong> Tạo kho lưu trữ (repo), phân công công việc, quản lý nhánh <code>main</code> và ghép bài của các thành viên.</p>
-        <p><strong>Sở thích:</strong> Tìm hiểu công nghệ, làm bài thuyết trình sáng tạo và học hỏi những điều mới cùng bạn bè.</p>
-        <p><strong>Mục tiêu:</strong> Hoàn thành tốt dự án web của nhóm và giúp cả nhóm nắm chắc cách dùng GitHub.</p>
+        <div class="avatar-placeholder av-nc">NC</div>
+        <div class="member-info">
+          <h3>1. Bùi Nhật Cường (Nhóm trưởng)</h3>
+          <p><strong>Vai trò:</strong> Tạo kho lưu trữ (repo), phân công công việc, quản lý nhánh <code>main</code> và ghép bài của các thành viên.</p>
+          <p><strong>Sở thích:</strong> Tìm hiểu công nghệ, làm bài thuyết trình sáng tạo và học hỏi những điều mới cùng bạn bè.</p>
+          <p><strong>Mục tiêu:</strong> Hoàn thành tốt dự án web của nhóm và giúp cả nhóm nắm chắc cách dùng GitHub.</p>
+        </div>
       </div>
 
       <div class="member">
-        <h3>2. Đoàn Thanh Ngân (Thành viên)</h3>
-        <p><strong>Vai trò:</strong> Phụ trách nội dung, chỉnh sửa trang web trên nhánh <code>thanh-ngan</code> và kiểm tra lỗi chính tả.</p>
-        <p><strong>Sở thích:</strong> Thiết kế nội dung gọn đẹp, đọc sách và làm việc nhóm.</p>
-        <p><strong>Mục tiêu:</strong> Đóng góp ý tưởng hay và tự tin sử dụng HTML &amp; GitHub.</p>
+        <div class="avatar-placeholder av-tn">TN</div>
+        <div class="member-info">
+          <h3>2. Đoàn Thanh Ngân (Thành viên)</h3>
+          <p><strong>Vai trò:</strong> Phụ trách nội dung, chỉnh sửa trang web trên nhánh <code>thanh-ngan</code> và kiểm tra lỗi chính tả.</p>
+          <p><strong>Sở thích:</strong> Thiết kế nội dung gọn đẹp, đọc sách và làm việc nhóm.</p>
+          <p><strong>Mục tiêu:</strong> Đóng góp ý tưởng hay và tự tin sử dụng HTML &amp; GitHub.</p>
+        </div>
       </div>
 
-      <div class="member">
-        <h3>3. Đào Trí (Thành viên)</h3>
-        <p><strong>Vai trò:</strong> Tham gia xây dựng nội dung, cập nhật trang web trên nhánh <code>dao-tri</code> và kiểm tra hiển thị trên trang web.</p>
-        <p><strong>Sở thích:</strong> Công nghệ, thể thao và khám phá các ứng dụng web hữu ích.</p>
-        <p><strong>Mục tiêu:</strong> Phối hợp ăn ý cùng nhóm để hoàn thiện trang web thật chỉn chu.</p>
+      <div class="member highlight">
+        <img src="./images/dao-tri.jpg" alt="Ảnh đại diện Đào Trí" class="avatar">
+        <div class="member-info">
+          <h3>3. Đào Trí (Thành viên)</h3>
+          <p><strong>Vai trò:</strong> Xây dựng nội dung, cập nhật trang web trên nhánh <code>dao-tri</code> và kiểm tra hiển thị trên giao diện web.</p>
+          <p><strong>Tính cách:</strong> Vui vẻ, hòa đồng, năng động và luôn nhiệt tình hỗ trợ cả nhóm.</p>
+          <p><strong>Sở thích:</strong> Khám phá công nghệ, thể thao, nghe nhạc và cùng bạn bè tạo nên những sản phẩm sáng tạo.</p>
+          <p><strong>Phương châm:</strong> “Học hết sức, chơi hết mình – cùng nhau hoàn thành thật tốt!”</p>
+        </div>
       </div>
 
       <footer>
